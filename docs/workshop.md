@@ -85,11 +85,6 @@ the map onto black, with the title band of the other Sea Power mods (Pop-Out Win
 `python tools/shot-director/make_preview.py GRAB.png` (a full-screen 4K grab after `symbols off` and
 `center 58 -18 3.55`).
 
-`screenshots/midnight-renders/` has five 2560x1440 pictures of the Midnight look (the night default of 1.1.0): fjords,
-shelf edge, aircraft clearance, submarine layer, overview. They are renders from `tools/topo-preview` (the mod's own
-drawing code over a flat stand-in for the stock map, no unit symbols or legend; the submarine one uses stand-in layer
-depths), not in-game captures.
-
 ## Remaking the screenshots
 
 [tools/shot-director](../tools/shot-director) is a dev-only Anchor Chain plugin (never shipped) that takes commands

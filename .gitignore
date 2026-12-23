@@ -24,3 +24,6 @@ workshop/promotion.md
 docs/test-*
 docs/testing.md
 **/test-shots*/
+
+# spare pictures stay local, never in this repo
+/workshop/screenshots/midnight-renders/
