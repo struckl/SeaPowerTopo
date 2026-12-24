@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+### For players
+
+- **Fixed: low frame rate with many mods installed** (player report), worst on Linux, also with the layer switched off
+  - Cause: the mod asked the game on every frame which world height file it uses, and the game searched the mod folders for it each time
+  - Now it asks once, and again only when the game's mod list changes; the map looks the same
+
 ## 1.8.1 - 2026-11-22 - shorter R.A.T.S. Rigging notice
 
 - Changed: the built-in copy of R.A.T.S. Rigging is 1.0.1. Its notice about the Workshop item is one sentence and three bullets, and says what Rigging is: just a code library.

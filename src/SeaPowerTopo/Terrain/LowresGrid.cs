@@ -15,6 +15,7 @@ namespace SeaPowerTopo.Terrain;
 /// </summary>
 internal static unsafe class LowresGrid
 {
+    private static FileLayerSnapshot layers;       // the mod folders the path was looked up in
     private static string path;
     private static Task<short[]> loading;
     private static short[] data;
@@ -22,8 +23,6 @@ internal static unsafe class LowresGrid
 
     /// <summary>The grid, or null while it loads (or if the file is missing).</summary>
     public static short* Pointer => data == null ? null : (short*)pin.AddrOfPinnedObject();
-
-    private static string TerrainFile(string name) => Singleton<FileManager>.InstanceExists() ? Singleton<FileManager>.Instance.Layers?.GetTerrainFile(name) : null;
 
     /// <summary>Main thread: starts loading the grid the game uses now, or picks up a finished load.</summary>
     public static void Poll()
@@ -46,7 +45,13 @@ internal static unsafe class LowresGrid
             Rig.Log.Info($"World height grid read from {path}");
             return;
         }
-        string now = TerrainFile("lowres.raw");
+        // The lookup asks the disk once per mod folder, so it must not run every frame. The game makes a new snapshot
+        // whenever its mod list changes, and only then can the answer be a different file.
+        FileLayerSnapshot current = Singleton<FileManager>.InstanceExists() ? Singleton<FileManager>.Instance.Layers : null;
+        if (current == null || ReferenceEquals(current, layers))
+            return;
+        layers = current;
+        string now = current.GetTerrainFile("lowres.raw");
         if (now == null || string.Equals(now, path, StringComparison.OrdinalIgnoreCase))
             return;
         path = now;
