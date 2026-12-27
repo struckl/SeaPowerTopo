@@ -1,10 +1,10 @@
 # Changelog
 
-## Unreleased
+## 1.8.2 - 2026-12-27 - low frame rate with many mods fixed
 
 ### For players
 
-- **Fixed: low frame rate with many mods installed** (player report), worst on Linux, also with the layer switched off
+- **Fixed: low frame rate with many mods installed** (a player report from Linux with 100+ mods), also with the layer switched off
   - Cause: the mod asked the game on every frame which world height file it uses, and the game searched the mod folders for it each time
   - Now it asks once, and again only when the game's mod list changes; the map looks the same
 
